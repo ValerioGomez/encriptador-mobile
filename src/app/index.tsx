@@ -947,21 +947,22 @@ export default function App() {
                 <Text style={styles.cardDesc}>No hay registros de cambios de claves anteriores.</Text>
               ) : (
                 <View style={{ gap: 8 }}>
-                  {keyHistory.slice(0, 5).map((kh) => (
-                    <View key={kh.id} style={styles.histItemKey}>
-                      <Text style={styles.histKeyTime}>{kh.timestamp}</Text>
-                      <View style={{ flexDirection: 'row', gap: 12, marginTop: 2 }}>
-                        <Text style={styles.histKeyText}>Transp: <Text style={{fontWeight: '700'}}>{kh.transKey}</Text></Text>
-                        <Text style={styles.histKeyText}>Trama: <Text style={{fontWeight: '700'}}>{kh.tramaKey}</Text></Text>
-                      </View>
-                    </View>
-                  ))}
+                   {keyHistory.slice(0, 5).map((kh) => (
+                     <View key={kh.id} style={styles.histItemKey}>
+                       <Text style={styles.histKeyTime}>{kh.timestamp}</Text>
+                       <View style={{ flexDirection: 'row', gap: 12, marginTop: 2 }}>
+                         <Text style={styles.histKeyText}>Transp: <Text style={{fontWeight: '700'}}>{kh.transKey}</Text></Text>
+                         <Text style={styles.histKeyText}>Trama: <Text style={{fontWeight: '700'}}>{kh.tramaKey}</Text></Text>
+                       </View>
+                     </View>
+                   ))}
                 </View>
               )}
             </Animated.View>
           </ScrollView>
         )}
 
+        {/* ════ CREDITS ════ */}
         {activeTab === 'credits' && (
           <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
             {/* Fondo de bits sutil */}
@@ -1016,50 +1017,67 @@ export default function App() {
               </View>
             </Animated.View>
 
-            {/* Fila de Ingenieros (Berzeo y Mauro) */}
-            <View style={styles.creditsRow}>
-              {/* Berzeo */}
-              <Animated.View entering={FadeInDown.duration(400).delay(200)} style={[styles.card, styles.memberCol]}>
-                <Image source={berzeoImg} style={styles.avatarMedium} resizeMode="contain" />
-                <Text style={styles.memberName}>Ing. Berzeo Pompilla Yepez</Text>
-                <Text style={styles.memberRole}>Ingeniero de Desarrollo</Text>
-                <View style={{ flexDirection: 'row', gap: 6, marginTop: 10, alignSelf: 'stretch' }}>
-                  <TouchableOpacity 
-                    style={[styles.socialButton, styles.socialLinkedin, { flex: 1, paddingVertical: 5 }]} 
-                    onPress={() => Linking.openURL('https://www.linkedin.com/in/berzeo-pompilla-yepez-166270226/')}
-                  >
-                    <Ionicons name="logo-linkedin" size={13} color={C.white} />
-                  </TouchableOpacity>
-                  <TouchableOpacity 
-                    style={[styles.socialButton, styles.socialWsp, { flex: 1, paddingVertical: 5 }]} 
-                    onPress={() => Linking.openURL('https://wa.me/51992416513')}
-                  >
-                    <Ionicons name="logo-whatsapp" size={13} color={C.white} />
-                  </TouchableOpacity>
+            {/* Berzeo Pompilla - Especialista en Criptografía */}
+            <Animated.View entering={FadeInDown.duration(400).delay(200)} style={[styles.card, styles.leaderCard]}>
+              <View style={styles.leaderBadge}>
+                <Ionicons name="star" size={11} color={C.white} />
+                <Text style={styles.leaderBadgeText}>ESPECIALISTA EN CRIPTOGRAFÍA</Text>
+              </View>
+              <View style={styles.memberRow}>
+                <Image source={berzeoImg} style={styles.avatarLarge} />
+                <View style={styles.memberInfo}>
+                  <Text style={styles.memberNameLarge}>Ing. Berzeo Pompilla Yepez</Text>
+                  <Text style={styles.memberRoleLarge}>Especialista en Criptografía</Text>
+                  <View style={styles.socialButtons}>
+                    <TouchableOpacity 
+                      style={[styles.socialButton, styles.socialLinkedin]} 
+                      onPress={() => Linking.openURL('https://www.linkedin.com/in/berzeo-pompilla-yepez-166270226/')}
+                    >
+                      <Ionicons name="logo-linkedin" size={14} color={C.white} />
+                      <Text style={styles.socialButtonText}>LinkedIn</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity 
+                      style={[styles.socialButton, styles.socialWsp]} 
+                      onPress={() => Linking.openURL('https://wa.me/51992416513')}
+                    >
+                      <Ionicons name="logo-whatsapp" size={14} color={C.white} />
+                      <Text style={styles.socialButtonText}>WhatsApp</Text>
+                    </TouchableOpacity>
+                  </View>
                 </View>
-              </Animated.View>
+              </View>
+            </Animated.View>
 
-              {/* Mauro */}
-              <Animated.View entering={FadeInDown.duration(400).delay(300)} style={[styles.card, styles.memberCol]}>
-                <Image source={mauroImg} style={styles.avatarMedium} resizeMode="contain" />
-                <Text style={styles.memberName}>Ing. Mauro Serrano Quispe</Text>
-                <Text style={styles.memberRole}>Ingeniero de Desarrollo</Text>
-                <View style={{ flexDirection: 'row', gap: 6, marginTop: 10, alignSelf: 'stretch' }}>
-                  <TouchableOpacity 
-                    style={[styles.socialButton, styles.socialLinkedin, { flex: 1, paddingVertical: 5 }]} 
-                    onPress={() => Linking.openURL('https://www.linkedin.com/in/mauro-serrano-quispe-4aa262374/')}
-                  >
-                    <Ionicons name="logo-linkedin" size={13} color={C.white} />
-                  </TouchableOpacity>
-                  <TouchableOpacity 
-                    style={[styles.socialButton, styles.socialWsp, { flex: 1, paddingVertical: 5 }]} 
-                    onPress={() => Linking.openURL('https://wa.me/51937358319')}
-                  >
-                    <Ionicons name="logo-whatsapp" size={13} color={C.white} />
-                  </TouchableOpacity>
+            {/* Mauro Serrano - Especialista en Seguridad de Datos */}
+            <Animated.View entering={FadeInDown.duration(400).delay(300)} style={[styles.card, styles.leaderCard, { marginBottom: 24 }]}>
+              <View style={styles.leaderBadge}>
+                <Ionicons name="star" size={11} color={C.white} />
+                <Text style={styles.leaderBadgeText}>SEGURIDAD DE DATOS</Text>
+              </View>
+              <View style={styles.memberRow}>
+                <Image source={mauroImg} style={styles.avatarLarge} />
+                <View style={styles.memberInfo}>
+                  <Text style={styles.memberNameLarge}>Ing. Mauro Serrano Quispe</Text>
+                  <Text style={styles.memberRoleLarge}>Especialista en Seguridad de Datos</Text>
+                  <View style={styles.socialButtons}>
+                    <TouchableOpacity 
+                      style={[styles.socialButton, styles.socialLinkedin]} 
+                      onPress={() => Linking.openURL('https://www.linkedin.com/in/mauro-serrano-quispe-4aa262374/')}
+                    >
+                      <Ionicons name="logo-linkedin" size={14} color={C.white} />
+                      <Text style={styles.socialButtonText}>LinkedIn</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity 
+                      style={[styles.socialButton, styles.socialWsp]} 
+                      onPress={() => Linking.openURL('https://wa.me/51937358319')}
+                    >
+                      <Ionicons name="logo-whatsapp" size={14} color={C.white} />
+                      <Text style={styles.socialButtonText}>WhatsApp</Text>
+                    </TouchableOpacity>
+                  </View>
                 </View>
-              </Animated.View>
-            </View>
+              </View>
+            </Animated.View>
           </ScrollView>
         )}
       </View>
