@@ -82,6 +82,8 @@ docker run -p 8081:8081 encriptador-app
 
 ## 📦 Generación del APK (Android)
 
+He creado una carpeta llamada **`/apk`** en la raíz de este proyecto para que almacenes allí tu archivo APK terminado de producción.
+
 ### Opción A: Compilación en la Nube con EAS (Recomendado)
 
 EAS compila de forma remota en servidores de Expo. Ya hemos configurado `eas.json` para que genere un APK liviano standalone (25MB - 35MB).
@@ -98,7 +100,8 @@ EAS compila de forma remota en servidores de Expo. Ya hemos configurado `eas.jso
     ```bash
     npx eas-cli@latest build --platform android --profile production
     ```
-    _Al finalizar, la terminal te devolverá un enlace de descarga directa del APK._
+4.  *Al finalizar, descarga el APK resultante desde el link provisto y guárdalo en la carpeta:*  
+    [**`app/apk/`**](file:///C:/Users/vales/Documents/AUTONOMA/TERCER%20SEMESTRE/1.%20Criptograf%C3%ADa,%20protecci%C3%B3n%20de%20datos%20y%20privacidad/EVALUACION%20FINAL/app/apk)
 
 ### Opción B: Compilación Local (Requiere Android Studio y Java JDK)
 
@@ -109,8 +112,9 @@ EAS compila de forma remota en servidores de Expo. Ya hemos configurado `eas.jso
 2.  Abrir la carpeta `/android` en **Android Studio**.
 3.  En la barra de menú superior de Android Studio, haz clic en:  
     `Build` ➜ `Build Bundle(s) / APK(s)` ➜ `Build APK(s)`
-4.  El APK terminado se generará en la ruta:  
-    `android/app/build/outputs/apk/release/app-release.apk`
+4.  Mueve el APK generado de la ruta de compilación local al directorio definitivo de almacenamiento:
+    *   Origen: `android/app/build/outputs/apk/release/app-release.apk`
+    *   Destino: [**`app/apk/`**](file:///C:/Users/vales/Documents/AUTONOMA/TERCER%20SEMESTRE/1.%20Criptograf%C3%ADa,%20protecci%C3%B3n%20de%20datos%20y%20privacidad/EVALUACION%20FINAL/app/apk) (Nómbralo como `encriptador-final.apk` o similar)
 
 ---
 
