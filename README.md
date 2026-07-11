@@ -6,6 +6,15 @@
 
 ---
 
+## 📥 Descarga del APK Oficial (Android)
+Para evaluar y probar la aplicación en tu dispositivo móvil Android de forma directa y sin ocupar espacio en el repositorio de entrega, puedes descargar el instalador ejecutable desde el servidor seguro de Expo:
+
+👉 **[DESCARGAR APK DE PRODUCCIÓN (EAS)](https://expo.dev/artifacts/eas/6hP4dLpB1rdK_0x9TESnd6HtGbijS6KJcdnTdvg8aPk.apk)**
+
+*(Nota: Al compilar un nuevo build con EAS, puedes actualizar este link con la nueva URL que te provea la terminal al finalizar).*
+
+---
+
 ## 📖 Descripción del Proyecto
 
 **Encriptador** es una aplicación móvil nativa desarrollada con **React Native** y **Expo** que implementa el algoritmo criptográfico híbrido **DLE (Diseño Lógico-Entre-Bloques)** basado en el modelo del archivo `ALGORITMO COMPLETO.XLS`.
