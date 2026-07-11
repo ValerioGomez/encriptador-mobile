@@ -1,56 +1,123 @@
-# Welcome to your Expo app 👋
+# Encriptador 🔐📱
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+> **Evaluación Final de la Maestría en Ciberseguridad**  
+> **Curso:** Criptografía, protección de datos y privacidad  
+> **Universidad:** Universidad Autónoma del Perú - Escuela de Posgrado
 
-## Get started
+---
 
-1. Install dependencies
+## 📖 Descripción del Proyecto
 
-   ```bash
-   npm install
-   ```
+**Encriptador** es una aplicación móvil nativa desarrollada con **React Native** y **Expo** que implementa el algoritmo criptográfico híbrido **DLE (Diseño Lógico-Entre-Bloques)** basado en el modelo del archivo `ALGORITMO COMPLETO.XLS`.
 
-2. Start the app
+La herramienta permite cifrar y descifrar mensajes de cualquier longitud dividiendo el texto en bloques de 25 caracteres. Cada bloque se procesa mediante tres metodologías criptográficas consecutivas:
 
-   ```bash
-   npx expo start
-   ```
+1. **Riel (Transposición 9x9):** Cifrado por transposición en matriz bidimensional utilizando permutación por claves.
+2. **Bi-Base (Sustitución 6x6):** Sustitución de caracteres basada en coordenadas de una matriz alfanumérica y alfabetos de sustitución confidenciales.
+3. **Tri-Base (Trigrama 7x7):** Cifrado avanzado con coordenadas triples, estructurado sobre alfabetos base y matrices de caracteres especiales.
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 👥 Equipo de Desarrollo (Créditos)
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Todos los desarrolladores de esta solución son ingenieros de la Maestría en Ciberseguridad de la **Universidad Autónoma del Perú**:
 
-## Get a fresh project
+- 👨‍💼 **Ing. Elmer Valerio Gomez Alcos** — _Líder de Proyecto & Director de Criptografía_
+  - 🔗 [LinkedIn Profile](https://www.linkedin.com/in/elmer-valerio-gomez-alcos-8b74b7173/)
+  - 📱 WhatsApp: [+51 931 537 331](https://wa.me/51931537331)
+- 💻 **Ing. Berzeo Pompilla Yepez** — _Ingeniero de Desarrollo & Especialista en Criptografía_
+  - 🔗 [LinkedIn Profile](https://www.linkedin.com/in/berzeo-pompilla-yepez-166270226/)
+  - 📱 WhatsApp: [+51 992 416 513](https://wa.me/51992416513)
+- 💻 **Ing. Mauro Serrano Quispe** — _Ingeniero de Desarrollo & Especialista en Seguridad de Datos_
+  - 🔗 [LinkedIn Profile](https://www.linkedin.com/in/mauro-serrano-quispe-4aa262374/)
+  - 📱 WhatsApp: [+51 937 358 319](https://wa.me/51937358319)
 
-When you're ready, run:
+---
+
+## 🚀 Guía de Reproducción Local
+
+### Requisitos Previos
+
+- **Node.js** (v18 o superior recomendado)
+- **npm** o **yarn**
+- **Expo Go** en tu dispositivo móvil para pruebas rápidas (disponible en Play Store y App Store)
+
+### 1. Clonar el repositorio e Instalar dependencias
 
 ```bash
-npm run reset-project
+# Instalar los paquetes y dependencias del proyecto
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Iniciar el Servidor de Desarrollo
 
-### Other setup steps
+```bash
+# Iniciar el bundler de Metro
+npx expo start
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+- **Escanear el código QR** con la app de **Expo Go** (Android) o la cámara de fotos (iOS) para ejecutar la app de inmediato en tu celular.
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## 🐳 Reproducción con Docker
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Para facilitar la reproducibilidad en cualquier sistema operativo sin instalar dependencias locales de Node.js, puedes empaquetar y ejecutar la app en un contenedor de Docker.
 
-## Join the community
+### 1. Construir la imagen del contenedor
 
-Join our community of developers creating universal apps.
+```bash
+docker build -t encriptador-app .
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 2. Ejecutar el contenedor
+
+Exponemos el puerto de Metro (`8081`) para conectarnos de forma local:
+
+```bash
+docker run -p 8081:8081 encriptador-app
+```
+
+---
+
+## 📦 Generación del APK (Android)
+
+### Opción A: Compilación en la Nube con EAS (Recomendado)
+
+EAS compila de forma remota en servidores de Expo. Ya hemos configurado `eas.json` para que genere un APK liviano standalone (25MB - 35MB).
+
+1.  Instalar la herramienta de línea de comandos de EAS:
+    ```bash
+    npm install -g eas-cli
+    ```
+2.  Iniciar sesión en Expo:
+    ```bash
+    eas login
+    ```
+3.  Lanzar la compilación del APK:
+    ```bash
+    npx eas-cli@latest build --platform android --profile production
+    ```
+    _Al finalizar, la terminal te devolverá un enlace de descarga directa del APK._
+
+### Opción B: Compilación Local (Requiere Android Studio y Java JDK)
+
+1.  Generar la estructura nativa `/android`:
+    ```bash
+    npx expo prebuild --platform android --clean
+    ```
+2.  Abrir la carpeta `/android` en **Android Studio**.
+3.  En la barra de menú superior de Android Studio, haz clic en:  
+    `Build` ➜ `Build Bundle(s) / APK(s)` ➜ `Build APK(s)`
+4.  El APK terminado se generará en la ruta:  
+    `android/app/build/outputs/apk/release/app-release.apk`
+
+---
+
+## 🛡️ Funcionalidades Especiales Implementadas
+
+- **Soporte de Cadenas Largas:** Cifrado automático por bucle de bloques de 25 caracteres y remoción del padding `X` al descifrar para devolver el mensaje exacto.
+- **Privacidad Visual (Botón Ojo):** Opción de enmascaramiento con un solo toque (`•`) para matrices Bi-Base, Tri-Base y Alfabetos de Sustitución para evitar homógrafos en pantalla.
+- **Historial de Claves Persistente:** Bitácora local mediante `AsyncStorage` de los cambios en las claves de transposición y trama con registro de fecha y hora.
+- **Simulador de Chat Bluetooth:** Transmisión de extremo a extremo cifrada simulando paquetes reales de conexión RFCOMM de Bluetooth.
+- **Sincronización QR:** Generación y escaneo de códigos QR para compartir configuraciones de claves criptográficas entre dispositivos en tiempo real.
