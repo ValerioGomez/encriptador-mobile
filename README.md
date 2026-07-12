@@ -9,7 +9,7 @@
 ## 📥 Descarga del APK Oficial (Android)
 Para evaluar y probar la aplicación en tu dispositivo móvil Android de forma directa y sin ocupar espacio en el repositorio de entrega, puedes descargar el instalador ejecutable desde el servidor seguro de Expo:
 
-👉 **[DESCARGAR APK DE PRODUCCIÓN (EAS)](https://expo.dev/artifacts/eas/6hP4dLpB1rdK_0x9TESnd6HtGbijS6KJcdnTdvg8aPk.apk)**
+👉 **[DESCARGAR APK DE PRODUCCIÓN (EAS)](https://expo.dev/artifacts/eas/5_UvMhJPYRn8685MR1hGO2SFLHEnbKWbu_fav_8i6r8.apk)**
 
 *(Nota: Al compilar un nuevo build con EAS, puedes actualizar este link con la nueva URL que te provea la terminal al finalizar).*
 
