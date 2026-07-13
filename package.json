@@ -1,7 +1,18 @@
 {
-  "name": "app",
+  "name": "encriptador",
   "main": "expo-router/entry",
   "version": "1.0.0",
+  "author": "Ing. Elmer Valerio Gomez Alcos <valesitoo@gmail.com> (https://www.linkedin.com/in/elmer-valerio-gomez-alcos-8b74b7173/)",
+  "contributors": [
+    {
+      "name": "Ing. Berzeo Pompilla Yepez",
+      "url": "https://www.linkedin.com/in/berzeo-pompilla-yepez-166270226/"
+    },
+    {
+      "name": "Ing. Mauro Serrano Quispe",
+      "url": "https://www.linkedin.com/in/mauro-serrano-quispe-4aa262374/"
+    }
+  ],
   "dependencies": {
     "@expo/ui": "~57.0.4",
     "@expo/vector-icons": "^15.1.1",
